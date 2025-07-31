@@ -25,3 +25,19 @@ const client = new MongoClient(uri, {
   },
 });
 
+async function run() {
+  try {
+    // Connect the client to the server (optional starting in v4.7)
+    await client.connect();
+
+    // Database and collections
+    const database = client.db("e-Buy");
+    const productCollection = database.collection("Products");
+    const addCartCollection = database.collection("add-Cart");
+
+
+  } finally {
+  }
+  app.listen(port, () => {});
+}
+run().catch(console.dir);
