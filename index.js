@@ -35,6 +35,23 @@ async function run() {
     const productCollection = database.collection("Products");
     const addCartCollection = database.collection("add-Cart");
 
+    // =================Product Related Query========================
+    app.get("/Products", async (req, res) => {
+      const { search, filter, sort, page, size } = req.query;
+
+      let filterObj = {};
+      if (filter) {
+        filterObj = JSON.parse(filter);
+      }
+
+      let query = {};
+
+      //searching
+      if (search) {
+        query.ProductName = { $regex: search, $options: "i" };
+      }
+
+      //   filtering
 
   } finally {
   }
