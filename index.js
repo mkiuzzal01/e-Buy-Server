@@ -52,6 +52,22 @@ async function run() {
       }
 
       //   filtering
+      if (filterObj.category) {
+        query.Category = filterObj.category;
+      }
+      if (filterObj.brand) {
+        query.BrandName = filterObj.brand;
+      }
+      if (filterObj.price) {
+        const [min, max] = filterObj.price.split(" to ").map(Number);
+        if (!isNaN(min) && !isNaN(max)) {
+          query.Price = { $gte: min, $lte: max };
+        } else {
+          //   console.error("Invalid price range:", filterObj.price);
+        }
+      }
+
+      // Sorting
 
   } finally {
   }
