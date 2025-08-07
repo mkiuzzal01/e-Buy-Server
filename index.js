@@ -68,6 +68,19 @@ async function run() {
       }
 
       // Sorting
+      let sortQuery = {};
+      if (sort === "Low to High") {
+        sortQuery.Price = 1;
+      } else if (sort === "High to Low") {
+        sortQuery.Price = -1;
+      } else if (sort === "Newest first") {
+        sortQuery.CreationDate = -1;
+      }
+
+      // Pagination
+      const skip = (parseInt(page) - 1) * parseInt(size);
+      const limit = parseInt(size);
+
 
   } finally {
   }
