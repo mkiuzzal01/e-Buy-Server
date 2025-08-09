@@ -81,6 +81,23 @@ async function run() {
       const skip = (parseInt(page) - 1) * parseInt(size);
       const limit = parseInt(size);
 
+      try {
+        const cursor = productCollection
+          .find(query)
+          .sort(sortQuery)
+          .skip(skip)
+          .limit(limit);
+        const products = await cursor.toArray();
+
+        const totalDocuments = await productCollection.countDocuments(query);
+
+        res.send({ data: products, totalDocuments });
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      }
+    });
+
+    // Product Details
 
   } finally {
   }
