@@ -98,6 +98,13 @@ async function run() {
     });
 
     // Product Details
+    app.get("/Product/:Id", async (req, res) => {
+      const id = req.params.Id;
+      const result = await productCollection.findOne({ Id: id });
+      res.send(result);
+    });
+
+    // Recent publish products
 
   } finally {
   }
