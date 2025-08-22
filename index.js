@@ -105,6 +105,22 @@ async function run() {
     });
 
     // Recent publish products
+    app.get("/Recent-products", async (req, res) => {
+      try {
+        const recentProducts = await productCollection
+          .find({})
+          .sort({ CreationDate: -1 })
+          .limit(4)
+          .toArray();
+
+        res.send(recentProducts);
+      } catch (error) {
+        console.error("Error fetching recent products:", error);
+        res.status(500).send("Server error");
+      }
+    });
+
+    // Trending Product
 
   } finally {
   }
