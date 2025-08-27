@@ -121,6 +121,22 @@ async function run() {
     });
 
     // Trending Product
+    app.get("/Trending-products", async (req, res) => {
+      try {
+        const trendingProducts = await productCollection
+          .find({})
+          .sort({ Ratings: -1 })
+          .limit(4)
+          .toArray();
+
+        res.send(trendingProducts);
+      } catch (error) {
+        console.error("Error fetching trending products:", error);
+        res.status(500).send("Server error");
+      }
+    });
+
+    // Add to cart API
 
   } finally {
   }
