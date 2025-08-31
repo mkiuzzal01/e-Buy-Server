@@ -137,6 +137,14 @@ async function run() {
     });
 
     // Add to cart API
+    app.get("/Cart-product/:email", async (req, res) => {
+      const { email } = req.params;
+      const result = await addCartCollection
+        .find({ userEmail: email })
+        .toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
