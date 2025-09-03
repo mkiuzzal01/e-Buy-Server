@@ -145,6 +145,15 @@ async function run() {
       res.send(result);
     });
 
+    // =============Post related API========================
+    app.post("/add-cart", async (req, res) => {
+      const info = req.body;
+      const result = await addCartCollection.insertOne(info);
+      res.send(result);
+    });
+  } finally {
+    // Ensures that the client will close when you finish/error
+    // await client.close();
 
   } finally {
   }
