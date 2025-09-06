@@ -154,9 +154,14 @@ async function run() {
   } finally {
     // Ensures that the client will close when you finish/error
     // await client.close();
-
-  } finally {
   }
-  app.listen(port, () => {});
+
+  app.get("/", async (req, res) => {
+    res.send("e-Buy server is running");
+  });
+
+  app.listen(port, () => {
+    console.log("e-Buy Server Running in the port:", port);
+  });
 }
 run().catch(console.dir);
