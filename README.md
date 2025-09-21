@@ -10,3 +10,11 @@ This e-commerce website for electronic products offers a seamless shopping exper
 4. Wishlist and Cart Management: Users can save products to their cart for future reference and manage their cart efficiently, with options to update quantities, remove items, and proceed to checkout.
 
 
+## Uses Technology:
+=> Front-end: HTML, CSS, Tailwind, JavaScript, React js
+
+=> Backend: Node js, Express js
+
+=> Database: MongoDB
+
+=>Authentication: Firebase
