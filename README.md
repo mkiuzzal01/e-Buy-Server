@@ -18,3 +18,11 @@ This e-commerce website for electronic products offers a seamless shopping exper
 => Database: MongoDB
 
 =>Authentication: Firebase
+
+## Follow the instructions if running this project on a local machine:
+=> npm install
+
+=> Set up Environment Variables
+
+=> nodemon index.js
+
