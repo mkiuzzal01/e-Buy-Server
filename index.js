@@ -1,3 +1,6 @@
+/**
+ * e-Buy Express & MongoDB REST API Server.
+ */
 const express = require("express");
 const cors = require("cors");
 const { MongoClient, ServerApiVersion } = require("mongodb");
@@ -12,7 +15,7 @@ app.use(
     origin: ["http://localhost:5173","https://e-buy-01.netlify.app","https://e-buy-486e9.web.app"],
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: "100kb" }));
 
 const uri = `mongodb+srv://${process.env.VITE_DB_NAME}:${process.env.VITE_DB_PASS}@cluster0.rbychrh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
