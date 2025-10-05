@@ -17,6 +17,9 @@ app.use(
 );
 app.use(express.json({ limit: "100kb" }));
 
+if (!process.env.VITE_DB_NAME || !process.env.VITE_DB_PASS) {
+  console.warn("Warning: VITE_DB_NAME or VITE_DB_PASS is not configured.");
+}
 const uri = `mongodb+srv://${process.env.VITE_DB_NAME}:${process.env.VITE_DB_PASS}@cluster0.rbychrh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
