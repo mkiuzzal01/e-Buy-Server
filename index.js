@@ -35,6 +35,16 @@ const client = new MongoClient(uri, {
   },
 });
 
+function parseFilterParam(rawFilter) {
+  if (!rawFilter) return {};
+  try {
+    const parsed = JSON.parse(rawFilter);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return null;
+  }
+}
+
 async function run() {
   try {
     // Connect the client to the server (optional starting in v4.7)
