@@ -45,6 +45,26 @@ function parseFilterParam(rawFilter) {
   }
 }
 
+function buildProductQuery(search, filterObj) {
+  const query = {};
+  if (search) {
+    query.ProductName = { $regex: escapeRegex(search), $options: "i" };
+  }
+  if (filterObj.category) {
+    query.Category = String(filterObj.category);
+  }
+  if (filterObj.brand) {
+    query.BrandName = String(filterObj.brand);
+  }
+  if (typeof filterObj.price === "string" && filterObj.price.includes(" to ")) {
+    const [min, max] = filterObj.price.split(" to ").map(Number);
+    if (Number.isFinite(min) && Number.isFinite(max) && max >= min) {
+      query.Price = { $gte: min, $lte: max };
+    }
+  }
+  return query;
+}
+
 async function run() {
   try {
     // Connect the client to the server (optional starting in v4.7)
