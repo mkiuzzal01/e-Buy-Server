@@ -65,6 +65,13 @@ function buildProductQuery(search, filterObj) {
   return query;
 }
 
+function buildSortSpec(sort) {
+  if (sort === "Low to High") return { Price: 1 };
+  if (sort === "High to Low") return { Price: -1 };
+  if (sort === "Newest first") return { CreationDate: -1 };
+  return {};
+}
+
 async function run() {
   try {
     // Connect the client to the server (optional starting in v4.7)
