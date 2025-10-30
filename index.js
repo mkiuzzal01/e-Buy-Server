@@ -72,6 +72,12 @@ function buildSortSpec(sort) {
   return {};
 }
 
+function parsePagination(rawPage, rawSize) {
+  const safePage = Math.max(1, parseInt(rawPage, 10) || 1);
+  const safeSize = Math.min(100, Math.max(1, parseInt(rawSize, 10) || 8));
+  return { skip: (safePage - 1) * safeSize, limit: safeSize, page: safePage, size: safeSize };
+}
+
 async function run() {
   try {
     // Connect the client to the server (optional starting in v4.7)
