@@ -92,9 +92,9 @@ async function run() {
     app.get("/Products", async (req, res) => {
       const { search, filter, sort, page, size } = req.query;
 
-      let filterObj = {};
-      if (filter) {
-        filterObj = JSON.parse(filter);
+      const filterObj = parseFilterParam(filter);
+      if (filterObj === null) {
+        return res.status(400).send({ error: "Invalid filter JSON payload" });
       }
 
       let query = {};
