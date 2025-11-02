@@ -97,38 +97,8 @@ async function run() {
         return res.status(400).send({ error: "Invalid filter JSON payload" });
       }
 
-      let query = {};
-
-      //searching
-      if (search) {
-        query.ProductName = { $regex: search, $options: "i" };
-      }
-
-      //   filtering
-      if (filterObj.category) {
-        query.Category = filterObj.category;
-      }
-      if (filterObj.brand) {
-        query.BrandName = filterObj.brand;
-      }
-      if (filterObj.price) {
-        const [min, max] = filterObj.price.split(" to ").map(Number);
-        if (!isNaN(min) && !isNaN(max)) {
-          query.Price = { $gte: min, $lte: max };
-        } else {
-          //   console.error("Invalid price range:", filterObj.price);
-        }
-      }
-
-      // Sorting
-      let sortQuery = {};
-      if (sort === "Low to High") {
-        sortQuery.Price = 1;
-      } else if (sort === "High to Low") {
-        sortQuery.Price = -1;
-      } else if (sort === "Newest first") {
-        sortQuery.CreationDate = -1;
-      }
+      const query = buildProductQuery(search, filterObj);
+      const sortQuery = buildSortSpec(sort);
 
       // Pagination
       const skip = (parseInt(page) - 1) * parseInt(size);
