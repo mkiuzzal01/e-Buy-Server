@@ -100,9 +100,7 @@ async function run() {
       const query = buildProductQuery(search, filterObj);
       const sortQuery = buildSortSpec(sort);
 
-      // Pagination
-      const skip = (parseInt(page) - 1) * parseInt(size);
-      const limit = parseInt(size);
+      const { skip, limit } = parsePagination(page, size);
 
       try {
         const cursor = productCollection
