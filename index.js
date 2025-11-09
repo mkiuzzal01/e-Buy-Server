@@ -115,6 +115,7 @@ async function run() {
         res.send({ data: products, totalDocuments });
       } catch (error) {
         console.error("Error fetching products:", error);
+        res.status(500).send({ error: "Failed to fetch products" });
       }
     });
 
