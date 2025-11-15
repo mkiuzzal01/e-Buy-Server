@@ -122,8 +122,19 @@ async function run() {
     // Product Details
     app.get("/Product/:Id", async (req, res) => {
       const id = req.params.Id;
-      const result = await productCollection.findOne({ Id: id });
-      res.send(result);
+      if (!id) {
+        return res.status(400).send({ error: "Product Id is required" });
+      }
+      try {
+        const result = await productCollection.findOne({ Id: id });
+        if (!result) {
+          return res.status(404).send({ error: "Product not found" });
+        }
+        res.send(result);
+      } catch (error) {
+        console.error("Error fetching product details:", error);
+        res.status(500).send({ error: "Failed to fetch product details" });
+      }
     });
 
     // Recent publish products
