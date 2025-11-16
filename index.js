@@ -169,13 +169,21 @@ async function run() {
       }
     });
 
-    // Add to cart API
+    // Cart items lookup API
     app.get("/Cart-product/:email", async (req, res) => {
       const { email } = req.params;
-      const result = await addCartCollection
-        .find({ userEmail: email })
-        .toArray();
-      res.send(result);
+      if (!email) {
+        return res.status(400).send({ error: "User email is required" });
+      }
+      try {
+        const result = await addCartCollection
+          .find({ userEmail: email })
+          .toArray();
+        res.send(result);
+      } catch (error) {
+        console.error("Error fetching cart items:", error);
+        res.status(500).send({ error: "Failed to fetch cart items" });
+      }
     });
 
     // =============Post related API========================
