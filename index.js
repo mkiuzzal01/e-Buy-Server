@@ -189,8 +189,16 @@ async function run() {
     // =============Post related API========================
     app.post("/add-cart", async (req, res) => {
       const info = req.body;
-      const result = await addCartCollection.insertOne(info);
-      res.send(result);
+      if (!info || !info.userEmail || !info.Product) {
+        return res.status(400).send({ error: "userEmail and Product fields are required" });
+      }
+      try {
+        const result = await addCartCollection.insertOne(info);
+        res.send(result);
+      } catch (error) {
+        console.error("Error adding to cart:", error);
+        res.status(500).send({ error: "Failed to save cart item" });
+      }
     });
   } finally {
     // Ensures that the client will close when you finish/error
