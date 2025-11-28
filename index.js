@@ -200,6 +200,19 @@ async function run() {
         res.status(500).send({ error: "Failed to save cart item" });
       }
     });
+    app.delete("/Cart-product/:id", async (req, res) => {
+      const { id } = req.params;
+      if (!ObjectId.isValid(id)) {
+        return res.status(400).send({ error: "Invalid cart item id" });
+      }
+      try {
+        const result = await addCartCollection.deleteOne({ _id: new ObjectId(id) });
+        res.send(result);
+      } catch (error) {
+        console.error("Error deleting cart item:", error);
+        res.status(500).send({ error: "Failed to remove cart item" });
+      }
+    });
   } finally {
     // Ensures that the client will close when you finish/error
     // await client.close();
