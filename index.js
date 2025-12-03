@@ -213,6 +213,14 @@ async function run() {
         res.status(500).send({ error: "Failed to remove cart item" });
       }
     });
+    app.get("/ProductsCount", async (req, res) => {
+      try {
+        const count = await productCollection.estimatedDocumentCount();
+        res.send({ count });
+      } catch (error) {
+        res.status(500).send({ error: "Failed to count products" });
+      }
+    });
   } finally {
     // Ensures that the client will close when you finish/error
     // await client.close();
