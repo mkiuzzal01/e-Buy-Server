@@ -226,6 +226,10 @@ async function run() {
     // await client.close();
   }
 
+  app.get("/health", (req, res) => {
+    res.send({ status: "ok", service: "e-buy-server" });
+  });
+
   app.get("/", async (req, res) => {
     res.send("e-Buy server is running");
   });
