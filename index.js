@@ -11,7 +11,7 @@ function escapeRegex(value) {
 }
 require("dotenv").config();
 
-const port = process.env.VITE_PORT || 5000;
+const port = process.env.PORT || process.env.VITE_PORT || 5000;
 
 // Middleware
 app.use(
