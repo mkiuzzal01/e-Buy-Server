@@ -13,3 +13,9 @@ Express and MongoDB Atlas REST API powering catalog filtering, search, sorting, 
 - `GET /Cart-product/:email` — User cart items
 - `POST /add-cart` — Add item to user cart
 - `DELETE /Cart-product/:id` — Remove item from user cart
+
+## Environment Setup
+Copy `.env.example` to `.env` and set:
+- `VITE_DB_NAME` — MongoDB Atlas username
+- `VITE_DB_PASS` — MongoDB Atlas password
+- `PORT` / `VITE_PORT` — Server port (defaults to `5000`)
