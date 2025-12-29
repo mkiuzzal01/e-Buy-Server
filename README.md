@@ -19,3 +19,13 @@ Copy `.env.example` to `.env` and set:
 - `VITE_DB_NAME` — MongoDB Atlas username
 - `VITE_DB_PASS` — MongoDB Atlas password
 - `PORT` / `VITE_PORT` — Server port (defaults to `5000`)
+
+## Validation & Deployment
+- Escaped regex search, JSON filter validation, and bounded pagination (`page >= 1`, `1 <= size <= 100`)
+- Deployed on Vercel via `vercel.json`
+
+## Run Locally
+```bash
+npm install
+npm start
+```
